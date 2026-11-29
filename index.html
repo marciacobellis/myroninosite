@@ -29,7 +29,13 @@ h1{font-size:2.3rem;letter-spacing:-.5px}
 .role{color:#9cc8ff;margin:6px 0 22px;font-size:1.05rem}
 .link{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:12px;border-radius:20px;border:1px solid var(--line);
   background:rgba(255,255,255,.06);color:inherit;text-decoration:none;text-align:left;transition:transform .15s,background .15s}
-.link:hover,.link:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.link{transition:transform .2s,background .2s,box-shadow .25s,border-color .25s}
+.link:hover,.link:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:rgba(96,165,250,.7);
+  box-shadow:0 10px 22px -4px rgba(59,130,246,.75),0 0 14px rgba(59,130,246,.45)}
+.avatar img{transition:transform .25s,box-shadow .25s}
+.avatar img:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px -2px rgba(59,130,246,.9),0 0 36px rgba(59,130,246,.7)}
+.row button{transition:transform .2s,box-shadow .25s}
+.row button:hover{transform:translateY(-3px);box-shadow:0 10px 20px -4px rgba(59,130,246,.75),0 0 12px rgba(59,130,246,.4)}
 .ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--c) 25%,transparent)}
 .ico{overflow:hidden}
 .ico img{width:32px;height:32px;object-fit:contain}
@@ -79,7 +85,7 @@ h1{font-size:2.3rem;letter-spacing:-.5px}
 
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 
-<audio id="audio" loop preload="auto"></audio>
+<audio id="audio" preload="auto"></audio>
 
 <script>
 /* ====== MODIFICA SOLO QUI ====== */
@@ -88,7 +94,11 @@ const CONFIG = {
   role: "Streamer (TikTok/YouTube)",
   backgrounds: ["img/bg1.jpg","img/bg2.jpg","img/bg3.jpg","img/bg4.jpg"],
   slideSeconds: 6,
-  music: "audio/musica.mp3",
+  music: [
+    "audio/musica.mp3",
+    "audio/Artie 5ive - SWAG MUSIC (TestoLyrics).mp3",
+    "audio/Tha Supreme ft. Nayt - oh 9od [Lyrics].mp3"
+  ],
   volume: 0.35,
   links: [
     {label:"TheSup12", sub:"su YouTube", url:"https://youtube.com/@INSERISCI-QUI", color:"#ff3b3b", icon:"img/youtube.png", bg:"rgba(255,255,255,.92)"},
@@ -139,10 +149,19 @@ if (slides.length) {
 
 // Musica: i browser bloccano l'autoplay, parte al primo tocco
 const audio = $("audio"), mute = $("mute");
-const musicTries = [CONFIG.music,"musica.mp3","audio/Musica.mp3","Musica.mp3","audio/music.mp3","music.mp3"];
-let mi = 0;
-audio.onerror = () => { mi++; if (mi < musicTries.length) { audio.src = musicTries[mi]; if (on) audio.play().catch(()=>{}); } };
-audio.src = musicTries[0]; audio.volume = CONFIG.volume;
+// Playlist: finita una canzone parte la successiva, poi ricomincia da capo
+const playlist = CONFIG.music.map(p => encodeURI(p));
+let mi = 0, fails = 0;
+const playTrack = n => {
+  mi = n % playlist.length;
+  audio.src = playlist[mi];
+  audio.volume = CONFIG.volume;
+  if (on) audio.play().catch(()=>{});
+};
+audio.onended = () => { fails = 0; playTrack(mi + 1); };
+audio.onerror = () => { if (++fails < playlist.length) playTrack(mi + 1); };
+audio.onplaying = () => { fails = 0; };
+audio.src = playlist[0]; audio.volume = CONFIG.volume;
 let on = true;
 const start = () => { if (on) audio.play().catch(()=>{}); };
 audio.play().catch(()=>{});
