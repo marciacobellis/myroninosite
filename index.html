@@ -31,6 +31,7 @@ h1{font-size:2.3rem;letter-spacing:-.5px}
   background:rgba(255,255,255,.06);color:inherit;text-decoration:none;text-align:left;transition:transform .15s,background .15s}
 .link:hover,.link:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.1)}
 .ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--c) 25%,transparent)}
+.ico img{width:32px;height:32px;object-fit:contain}
 .link b{display:block;font-size:1.2rem;color:var(--c)}
 .link span{color:var(--muted)}
 .row{display:flex;gap:10px;margin-top:6px}
@@ -89,9 +90,9 @@ const CONFIG = {
   music: "audio/musica.mp3",
   volume: 0.35,
   links: [
-    {label:"TheSup12", sub:"su YouTube", url:"https://youtube.com/@INSERISCI-QUI", color:"#ff3b3b", icon:"📺"},
-    {label:"La Taverna di sup12", sub:"su Discord", url:"https://discord.gg/9gF5wTde5", color:"#5865f2", icon:"💬"},
-    {label:"Sup12", sub:"su TikTok", url:"https://www.tiktok.com/@thesup_12", color:"#fe2c55", icon:"🎵"}
+    {label:"TheSup12", sub:"su YouTube", url:"https://youtube.com/@INSERISCI-QUI", color:"#ff3b3b", icon:"img/youtube.png"},
+    {label:"La Taverna di sup12", sub:"su Discord", url:"https://discord.gg/9gF5wTde5", color:"#5865f2", icon:"img/discord.png"},
+    {label:"Sup12", sub:"su TikTok", url:"https://www.tiktok.com/@thesup_12", color:"#fe2c55", icon:"img/tiktok.png"}
   ],
   pc: [["CPU","Inserisci qui"],["Scheda video","Inserisci qui"],["RAM","Inserisci qui"],["Archiviazione","Inserisci qui"],["Scheda madre","Inserisci qui"]],
   periferiche: [["Mouse","Inserisci qui"],["Tastiera","Inserisci qui"],["Cuffie","Inserisci qui"],["Microfono","Inserisci qui"],["Monitor","Inserisci qui"]],
@@ -116,7 +117,7 @@ document.title = CONFIG.name + " · Streamer";
 // Link social
 $("links").innerHTML = CONFIG.links.map(l =>
   `<a class="link" href="${l.url}" target="_blank" rel="noopener" style="--c:${l.color}">
-     <div class="ico">${l.icon}</div><div><b>${l.label}</b><span>${l.sub}</span></div></a>`).join("");
+     <div class="ico"><img src="${l.icon}" alt="" onerror="this.replaceWith(document.createTextNode('🔗'))"></div><div><b>${l.label}</b><span>${l.sub}</span></div></a>`).join("");
 
 // Sfondi che scorrono (dissolvenza)
 const bg = $("bg");
