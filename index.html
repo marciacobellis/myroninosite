@@ -90,9 +90,9 @@ const CONFIG = {
   music: "audio/musica.mp3",
   volume: 0.35,
   links: [
-    {label:"TheSup12", sub:"su YouTube", url:"https://youtube.com/@INSERISCI-QUI", color:"#ff3b3b", icon:"img/youtube.png"},
+    {label:"TheSup12", sub:"su YouTube", url:"https://youtube.com/@INSERISCI-QUI", color:"#ff3b3b", icon:"img/youtube.png", bg:"rgba(255,255,255,.92)"},
     {label:"La Taverna di sup12", sub:"su Discord", url:"https://discord.gg/9gF5wTde5", color:"#5865f2", icon:"img/discord.png"},
-    {label:"Sup12", sub:"su TikTok", url:"https://www.tiktok.com/@thesup_12", color:"#fe2c55", icon:"img/tiktok.png"}
+    {label:"Sup12", sub:"su TikTok", url:"https://www.tiktok.com/@thesup_12", color:"#fe2c55", icon:"img/tiktok.png", size:42}
   ],
   pc: [["CPU","Inserisci qui"],["Scheda video","Inserisci qui"],["RAM","Inserisci qui"],["Archiviazione","Inserisci qui"],["Scheda madre","Inserisci qui"]],
   periferiche: [["Mouse","Inserisci qui"],["Tastiera","Inserisci qui"],["Cuffie","Inserisci qui"],["Microfono","Inserisci qui"],["Monitor","Inserisci qui"]],
@@ -117,7 +117,7 @@ document.title = CONFIG.name + " · Streamer";
 // Link social
 $("links").innerHTML = CONFIG.links.map(l =>
   `<a class="link" href="${l.url}" target="_blank" rel="noopener" style="--c:${l.color}">
-     <div class="ico"><img src="${l.icon}" alt="" onerror="this.replaceWith(document.createTextNode('🔗'))"></div><div><b>${l.label}</b><span>${l.sub}</span></div></a>`).join("");
+     <div class="ico"${l.bg ? ` style="background:${l.bg}"` : ""}><img src="${l.icon}" alt="" style="width:${l.size||32}px;height:${l.size||32}px" onerror="this.replaceWith(document.createTextNode('🔗'))"></div><div><b>${l.label}</b><span>${l.sub}</span></div></a>`).join("");
 
 // Sfondi che scorrono (dissolvenza)
 const bg = $("bg");
