@@ -4,54 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sup12 · Streamer</title>
-<link rel="icon" href="img/avatar.png">
+<link rel="icon" href="img/IL_MIO_LOGO.jpeg">
 <style>
 :root{
-  --bg:#071226; --card:rgba(10,24,52,.72); --line:rgba(255,255,255,.12);
-  --text:#eaf3ff; --muted:#a9c2e6; --accent:#3b82f6;
+  --bg:#1a0d04; --card:rgba(52,26,8,.72); --line:rgba(255,255,255,.12);
+  --text:#fff4ea; --muted:#e6c4a0; --accent:#f97316;
 }
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);
   display:grid;place-items:center;padding:20px;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#0f3a8a,#040a18)}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#8a3a0f,#180904)}
 .bg div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.05)}
 .bg div.on{opacity:1;animation:zoom 12s ease-out forwards}
 @keyframes zoom{to{transform:scale(1.14)}}
-.bg::after{content:"";position:absolute;inset:0;background:rgba(3,9,22,.45)}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(22,9,3,.45)}
 .card{width:100%;max-width:420px;padding:30px 22px 24px;border-radius:28px;background:var(--card);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);text-align:center}
 .avatar{position:relative;width:140px;height:140px;margin:0 auto 18px}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--accent);background:#0f2a5c;
-  box-shadow:0 0 28px rgba(59,130,246,.55)}
-.dot{position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid #0a1834}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--accent);background:#5c2a0f;
+  box-shadow:0 0 28px rgba(249,115,22,.55)}
+.dot{position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid #341a08}
 h1{font-size:2.3rem;letter-spacing:-.5px}
-.role{color:#9cc8ff;margin:6px 0 22px;font-size:1.05rem}
+.role{color:#ffc999;margin:6px 0 22px;font-size:1.05rem}
 .link{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:12px;border-radius:20px;border:1px solid var(--line);
   background:rgba(255,255,255,.06);color:inherit;text-decoration:none;text-align:left;transition:transform .15s,background .15s}
 .link{transition:transform .2s,background .2s,box-shadow .25s,border-color .25s}
-.link:hover,.link:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:rgba(96,165,250,.7);
-  box-shadow:0 10px 22px -4px rgba(59,130,246,.75),0 0 14px rgba(59,130,246,.45)}
+.link:hover,.link:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:rgba(251,146,60,.7);
+  box-shadow:0 10px 22px -4px rgba(249,115,22,.75),0 0 14px rgba(249,115,22,.45)}
 .avatar img{transition:transform .25s,box-shadow .25s}
-.avatar img:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px -2px rgba(59,130,246,.9),0 0 36px rgba(59,130,246,.7)}
+.avatar img:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px -2px rgba(249,115,22,.9),0 0 36px rgba(249,115,22,.7)}
 .row button{transition:transform .2s,box-shadow .25s}
-.row button:hover{transform:translateY(-3px);box-shadow:0 10px 20px -4px rgba(59,130,246,.75),0 0 12px rgba(59,130,246,.4)}
+.row button:hover{transform:translateY(-3px);box-shadow:0 10px 20px -4px rgba(249,115,22,.75),0 0 12px rgba(249,115,22,.4)}
 .ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--c) 25%,transparent)}
 .ico{overflow:hidden}
 .ico img{width:32px;height:32px;object-fit:contain}
 .link b{display:block;font-size:1.2rem;color:var(--c)}
 .link span{color:var(--muted)}
 .row{display:flex;gap:10px;margin-top:6px}
-.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #2f6fe0;background:rgba(20,60,140,.35);
+.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #e8620c;background:rgba(140,60,20,.35);
   color:var(--text);font:inherit;font-weight:600;cursor:pointer}
-.row button:hover{background:rgba(40,100,210,.5)}
-.fab{position:fixed;width:52px;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(5,12,28,.85);
+.row button:hover{background:rgba(210,100,40,.5)}
+.fab{position:fixed;width:52px;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(28,12,4,.85);
   color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
 #mute{top:18px;right:18px}
 #info{bottom:18px;left:18px;color:var(--accent)}
-.modal{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(2,6,16,.7);z-index:5}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(16,6,2,.7);z-index:5}
 .modal.open{display:grid}
-.box{width:100%;max-width:400px;max-height:80vh;overflow:auto;padding:24px;border-radius:24px;background:#0b1a38;border:1px solid var(--line)}
+.box{width:100%;max-width:400px;max-height:80vh;overflow:auto;padding:24px;border-radius:24px;background:#2a1408;border:1px solid var(--line)}
 .box h2{margin-bottom:14px}
 .box li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .box li span:first-child{color:var(--muted)}
@@ -69,7 +69,7 @@ h1{font-size:2.3rem;letter-spacing:-.5px}
 
 <main class="card">
   <div class="avatar">
-    <img id="avatar" src="img/avatar.png" alt="Logo sup12">
+    <img id="avatar" src="img/IL_MIO_LOGO.jpeg" alt="Logo sup12">
     <span class="dot" title="Online"></span>
   </div>
   <h1 id="name"></h1>
@@ -92,7 +92,7 @@ h1{font-size:2.3rem;letter-spacing:-.5px}
 const CONFIG = {
   name: "sup12",
   role: "Streamer (TikTok/YouTube)",
-  backgrounds: ["img/bg1.jpg","img/bg2.jpg","img/bg3.jpg","img/bg4.jpg"],
+  backgrounds: [],
   slideSeconds: 6,
   music: [
     "audio/musica.mp3",
@@ -119,7 +119,7 @@ document.title = CONFIG.name + " · Streamer";
 // Logo: prova più percorsi/nomi comuni (GitHub e Vercel distinguono maiuscole e minuscole)
 (() => {
   const img = $("avatar");
-  const tries = ["img/avatar.png","avatar.png","img/Avatar.png","Avatar.png","img/logo.png","logo.png","img/avatar.jpg","avatar.jpg","img/avatar.jpeg","avatar.jpeg","img/avatar.webp","avatar.webp"];
+  const tries = ["img/IL_MIO_LOGO.jpeg"];
   let n = 0;
   img.onerror = () => { n++; if (n < tries.length) img.src = tries[n]; else img.onerror = null; };
   img.src = tries[0];
